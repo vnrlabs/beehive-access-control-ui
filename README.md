@@ -4,7 +4,7 @@ Install `vnrlabs/access-control-ui` in a Laravel 13 host on PHP 8.5. The adapter
 
 Publish the adapter configuration with `php artisan vendor:publish --tag=access-control-ui-config`. The default prefix is `admin/access`. Configure additional browser middleware under `middleware`. The native web and auth middleware are always included. Use `role_columns` to set visibility for role name, ID, and guard.
 
-Run `composer validate --strict --no-check-lock` and `composer --working-dir=tests/ci test` from this directory.
+Run `composer validate --strict --no-check-lock` and `composer test` from this directory.
 
 Use `<x-access-control-ui::role-selector :options="$roles" :selected="$selectedIds" name="roles" />` inside a host-owned form. Supply authorized `RoleData` options from the protected core service. Use `readonly` to display the selected roles without inputs. Pass `obsoleteRoleIds` only when independent authorization permits the caller to inspect that metadata. Filtering hides options visually and leaves selected native inputs in the form.
 
@@ -23,4 +23,4 @@ Use Laravel's namespaced view and translation overrides and the UI Shell theme c
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5 and Composer. The fixture installs Access Control UI from the checkout and resolves its dependencies from default Packagist. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
